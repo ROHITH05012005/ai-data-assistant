@@ -1,26 +1,43 @@
-# Vanna.AI Streamlit App
-<img width="1392" alt="Screenshot 2023-06-23 at 3 49 45 PM" src="./assets/vanna_demo.gif">
+# 🤖 AI Data Assistant: Natural Language to SQL 📊
 
-# Install
+A professional, streamlined AI Assistant that lets you talk to your data! Powered by **Google Gemini 1.5 Flash** and **Vanna AI**, this application allows you to upload any SQLite database and ask questions in plain English—no SQL knowledge required.
 
-```bash
-python3 -m venv venv
-source venv/bin/activate
+## ✨ Key Features
+- **🧠 Zero-Config AI Training**: Automatically extracts DDL and table relationships from your database for high-precision query generation.
+- **💬 Continuous Chat History**: Maintains a multi-turn dialogue state, allowing for complex follow-up questions.
+- **📁 Dynamic Multi-Database Support**: Switch between different SQLite files on-the-fly with isolated vector-memory.
+- **🔍 Data Explorer**: Integrated visual browser for reviewing raw tables and structure.
+- **⚡ Super-Fast Reasoning**: Leverages the high RPM limits and low latency of Gemini 1.5 Flash.
+- **💎 Premium UI**: Built with Streamlit and custom CSS for a modern, sleek user experience.
 
-pip install -r requirements.txt
-```
+## 🛠️ Tech Stack
+- **AI Engine**: Google Gemini (via Vanna AI)
+- **Vector DB**: ChromaDB (for schema-grounding RAG)
+- **UI Framework**: Streamlit
+- **Data Handling**: Pandas & SQLite
 
-# Configure
-Modify the `setup_vanna` function in [vanna_calls.py](./vanna_calls.py) to use your desired Vanna setup.
+## 🚀 Quick Start
+1. **Clone the Repo**:
+   ```bash
+   git clone https://github.com/your-username/ai-data-assistant.git
+   cd ai-data-assistant
+   ```
+2. **Install Dependencies**:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. **Set your Secrets**:
+   Create a `.streamlit/secrets.toml` file and add your key:
+   ```toml
+   GEMINI_API_KEY = "your-api-key-here"
+   ```
+4. **Run the App**:
+   ```bash
+   streamlit run app.py
+   ```
 
-You can configure secrets in `.streamlit/secrets.toml` and access them in your app using `st.secrets.get(...)`.
+## 🌐 Deploy to Cloud
+This project is cloud-ready! Simply host on **Streamlit Community Cloud** or **Hugging Face Spaces** using the provided `requirements.txt`. (Be sure to set your `GEMINI_API_KEY` in the hosting platform's secrets dashboard!)
 
-# Run
-
-```bash
-streamlit run app.py
-```
-
-
-## License
-[MIT](https://choosealicense.com/licenses/mit/)
+---
+*Created with ❤️ by rohib.*
