@@ -41,16 +41,27 @@ def setup_vanna(db_path="northwind.sqlite"):
     # Get Gemini API key from Streamlit secrets
     api_key = st.secrets.get("GEMINI_API_KEY")
     if not api_key:
-        st.error("Gemini API Key not found in secrets.toml!")
-        st.stop()
+        print("Error: GEMINI_API_KEY not found in secrets.")
+        return None
+
+    # Define relaxed safety settings for data analysis
+    # (Synthetic data often triggers false positives for PII/Harassment)
+    from google.generativeai.types import HarmCategory, HarmBlockThreshold
+    safety_settings = {
+        HarmCategory.HARM_CATEGORY_HARASSMENT: HarmBlockThreshold.BLOCK_NONE,
+        HarmCategory.HARM_CATEGORY_HATE_SPEECH: HarmBlockThreshold.BLOCK_NONE,
+        HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT: HarmBlockThreshold.BLOCK_NONE,
+        HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT: HarmBlockThreshold.BLOCK_NONE,
+    }
 
     vn = MyVanna(config={
         'api_key': api_key,
-        'model_name': 'gemini-flash-latest', # Using the alias found in list_models
+        'model_name': 'gemini-1.5-flash', # Trying the most standard ID
         'path': 'vanna_knowledge',
         'collection_name': clean_name,
         'initial_prompt': instructions,
         'temperature': 0.0,
+        'safety_settings': safety_settings
     })
     
     vn.connect_to_sqlite(db_path)
